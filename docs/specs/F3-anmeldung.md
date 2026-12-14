@@ -1,0 +1,48 @@
+# F3 – Anmeldung und Datentrennung
+
+Welle 1 · Braucht: F2 · Parallel: nein · Grundlage: `00-gemeinsam.md`
+
+## Ziel
+
+Nutzer können sich registrieren, anmelden und abmelden. Jede Person sieht ausschließlich die eigenen Daten. F3 stellt die Zugriffsfunktionen bereit, die alle späteren Cluster verwenden.
+
+## Umfang
+
+1. **Better Auth** mit Drizzle-Adapter und E-Mail/Passwort.
+   - Passwort mindestens 12 Zeichen; keine weiteren Komplexitätsregeln.
+   - E-Mail-Bestätigung vor der ersten Nutzung von `/app` (Mail über `src/lib/mail`).
+   - Passwort zurücksetzen per E-Mail-Link (gültig 60 Minuten).
+   - Begrenzung von Anmeldeversuchen (eingebaute Rate-Limits von Better Auth aktivieren).
+   - Sitzung als `httpOnly`-, `secure`- (außer lokal) und `sameSite=lax`-Cookie, Laufzeit 7 Tage.
+2. **Registrierung** (`/registrieren`): Name, E-Mail, Passwort, zwei Pflicht-Checkboxen „Ich habe die Datenschutzhinweise gelesen“ und „Ich akzeptiere die Testbedingungen und lade nur erfundene Dokumente hoch“. Beide werden in `consent` mit der Version aus `src/modules/privacy/versions.ts` gespeichert (Datei in F3 mit Version `0.1` anlegen; Texte liefert C5).
+3. **Nach der Registrierung** in einer Transaktion: `party` (mit `user_id`), `will_file`, `role_assignment` (Rolle `urheber`, `subject_party_id` = eigene Party), acht `will_block_state`-Zeilen.
+   - Existiert bereits eine `party` mit dieser E-Mail ohne `user_id` (eingeladene Vertrauensperson), wird sie verknüpft statt neu angelegt.
+4. **Seiten:** `/anmelden`, `/registrieren`, `/passwort-vergessen`, `/passwort-neu`, `/email-bestaetigen`. Schlicht, Texte nach Abschnitt 5 von `00-gemeinsam.md`. Gestaltung wird in F4 vereinheitlicht.
+5. **Schutz der Routen:** `src/proxy.ts` (Next.js 16, früher „Middleware“) leitet nicht angemeldete Aufrufe von `/app/**` und `/admin/**` auf `/anmelden?weiter=…` um. API-Routen unter `/api/app/**` liefern 401.
+6. **Admin-Erkennung:** `isAdmin(user)` prüft die E-Mail gegen `ADMIN_EMAILS` (kommagetrennt). Nicht-Admins erhalten unter `/admin/**` eine 404.
+7. **Sitzung und Zugriffsfunktionen** (Regel „Module ohne Framework“, `00-gemeinsam.md` Abschnitt 3):
+   - `src/lib/auth/session.ts`: `getCurrentParty()` → eigene `party` oder Weiterleitung (Seiten) bzw. 401 (API)
+   - `src/modules/identity/access.ts`, jeweils mit der Party als erstem Parameter:
+     - `getOwnWillFile(party)` → eigene Akte
+     - `requireOwnWillFile(party, willFileId)` → Akte, wenn sie der Party gehört, sonst `NotFoundError`
+     - `requireOwned(party, table, id)` → Datensatz, wenn er zur eigenen Akte gehört, sonst `NotFoundError`
+   - Schnittstelle `requireTrusteeAccess(party, willFileId, block, minLevel)` in `src/modules/access/index.ts` als Platzhalter, der immer `NotFoundError` wirft; C3 ersetzt die Implementierung.
+8. **Protokoll:** `auth.login`, `auth.logout`, `auth.password_reset` über `audit.log`.
+9. **Seed vervollständigen**, falls F2 die Benutzer nicht über Better Auth anlegen konnte; die Seed-Konten sind bereits bestätigt.
+
+## Nicht im Umfang
+
+Passkeys, zweiter Faktor, Login per Link, Social Login (alle erst im MVP). Rechte von Vertrauenspersonen (C3). Texte der Datenschutzhinweise (C5).
+
+## Akzeptanzkriterien
+
+- **AK-F3-01** Registrierung mit gültigen Daten legt Benutzer, Party, Akte, Rolle, acht Blockzustände und zwei Einwilligungen an.
+- **AK-F3-02** Ohne bestätigte E-Mail ist `/app` nicht nutzbar; nach Klick auf den Link schon.
+- **AK-F3-03** Passwort unter 12 Zeichen und fehlende Checkboxen werden mit verständlicher Meldung abgelehnt.
+- **AK-F3-04** Anmelden, Abmelden und Passwort zurücksetzen funktionieren; der Link läuft nach 60 Minuten ab und ist nur einmal nutzbar.
+- **AK-F3-05** Nach mehreren falschen Passwörtern in kurzer Zeit wird weiter abgelehnt, auch mit richtigem Passwort, bis die Sperrzeit abläuft.
+- **AK-F3-06** Nicht angemeldet: `/app/**` leitet um, `/api/app/**` liefert 401.
+- **AK-F3-07** `requireOwned` liefert für Datensätze fremder Akten 404 (Unit-Test mit Annas und Carlas Daten).
+- **AK-F3-08** Registriert sich eine zuvor eingeladene E-Mail-Adresse, wird die vorhandene Party verknüpft; es entsteht keine zweite.
+- **AK-F3-09** Anmeldung, Abmeldung und Passwortänderung erscheinen in `audit_event`.
+- **AK-F3-10** Fehlermeldungen beim Anmelden verraten nicht, ob eine E-Mail-Adresse registriert ist.

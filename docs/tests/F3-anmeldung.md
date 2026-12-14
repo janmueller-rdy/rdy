@@ -1,0 +1,31 @@
+# Testprotokoll F3 – Anmeldung und Datentrennung
+
+Grundlage: `docs/specs/F3-anmeldung.md` · Pflichtprüfungen: P-04, P-05, P-07, P-09, P-13
+
+**Voraussetzungen:** F2 abgenommen, Seed geladen, Mailpit läuft. Automatisierung: Unit-Tests (Vitest) für Zugriffsfunktionen, Ende-zu-Ende-Tests mit Playwright, sobald F4 das Testgerüst liefert; bis dahin manuell oder mit einem einfachen Playwright-Setup im Cluster.
+
+| ID | AK | Schritte | Erwartetes Ergebnis |
+| --- | --- | --- | --- |
+| T-F3-01 | 01 | Neu registrieren: „Dora Test“, `dora@example.test`, gültiges Passwort, beide Checkboxen. DB prüfen. | Benutzer, Party, Akte, Rolle `urheber`, 8 Blockzustände, 2 `consent`-Zeilen mit Version `0.1`. |
+| T-F3-02 | 02 | Direkt nach Registrierung `/app` aufrufen. | Hinweis, die E-Mail zu bestätigen; kein Zugriff auf Inhalte. |
+| T-F3-03 | 02 | Bestätigungslink aus Mailpit öffnen, `/app` aufrufen. | Zugriff möglich. |
+| T-F3-04 | 03 | Registrieren mit 11-Zeichen-Passwort. | Abgelehnt, Meldung nennt die Mindestlänge. |
+| T-F3-05 | 03 | Registrieren ohne eine der Checkboxen. | Abgelehnt, Meldung am betreffenden Feld. |
+| T-F3-06 | 03 | Registrieren mit bereits vorhandener E-Mail. | Keine zweite Registrierung; Meldung verrät nicht eindeutig, ob die Adresse existiert (oder: Hinweis per Mail an die Adresse). |
+| T-F3-07 | 04 | Als Anna anmelden, abmelden, `/app` aufrufen. | Nach Abmeldung Umleitung zu `/anmelden`. |
+| T-F3-08 | 04 | Passwort vergessen für Anna, Link öffnen, neues Passwort setzen, damit anmelden. | Erfolgreich; altes Passwort funktioniert nicht mehr. |
+| T-F3-09 | 04 | Denselben Link ein zweites Mal öffnen. | Ungültig. |
+| T-F3-10 | 04 | Link erzeugen, Systemzeit bzw. Ablauf auf > 60 Minuten setzen, öffnen. | Ungültig. |
+| T-F3-11 | 05 | 10 falsche Passwörter für Anna in kurzer Folge, dann das richtige. | Weiterhin abgelehnt mit Hinweis auf Wartezeit. |
+| T-F3-12 | 06 | Abgemeldet `/app/willensakte` aufrufen. | Umleitung auf `/anmelden?weiter=/app/willensakte`; nach Anmeldung Rückkehr dorthin. |
+| T-F3-13 | 06 | Abgemeldet `GET /api/app/…` (beliebige vorhandene Route). | 401 ohne Daten. |
+| T-F3-14 | 06 | `weiter=https://example.com` an `/anmelden` anhängen, anmelden. | Keine Weiterleitung auf fremde Domain; Ziel ist `/app`. |
+| T-F3-15 | 07 | Unit-Test: `requireOwned('will_entry', <Annas Eintrag>)` als Carla. | `notFound()`. Als Anna: Datensatz. |
+| T-F3-16 | 07 | Unit-Test: `requireTrusteeAccess` als Ben für Annas Akte. | `notFound()` (Platzhalter bis C3). |
+| T-F3-17 | 08 | Party `eva@example.test` ohne `user_id` anlegen (wie durch Einladung), dann mit dieser E-Mail registrieren. | Genau eine Party, jetzt mit `user_id`. |
+| T-F3-18 | 09 | Nach T-F3-07 und T-F3-08 `audit_event` lesen. | Einträge `auth.login`, `auth.logout`, `auth.password_reset` mit Annas Party. |
+| T-F3-19 | 10 | Anmelden mit unbekannter E-Mail und mit bekannter E-Mail + falschem Passwort. | Identische Fehlermeldung. |
+| T-F3-20 | – | Cookie-Attribute im Browser prüfen. | `HttpOnly`, `SameSite=Lax`; außerhalb von localhost `Secure`. |
+| T-F3-21 | – | `/admin` als Admin und als Anna aufrufen. | Admin: Seite (Platzhalter); Anna: 404. |
+
+**Abnahme:** alle Testfälle bestanden.
