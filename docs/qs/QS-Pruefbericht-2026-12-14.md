@@ -54,7 +54,7 @@ Schweregrade: **B** = blockiert (vor dem genannten Cluster klären) · **H** = h
 | M-09 | T-F2-12 prüft nur vier Konten, der Seed hat fünf (Admin2). F4 kennt keine Fixture `asAdmin2`, C6 braucht sie. T-F3-21 erwartet eine Admin-Platzhalterseite, die F3 nicht spezifiziert. | Ergänzen. |
 | M-10 | Rechtliches für ein öffentliches Angebot fehlt: **Impressum** (§ 5 DDG), Speicherdauer der Server- und Docker-Logs (IP-Adressen), Löschung der Umami-Daten im Bereinigungsskript. | In C5 bzw. D1 ergänzen. |
 | M-12 | Zugangsdaten für die Auslieferung (IONOS-Schlüssel, SSH) lägen als GitHub-Secrets bei einem US-Anbieter. Im Repository selbst sind keine personenbezogenen Daten, die Secrets sind der einzige kritische Teil. | Vor D1 festlegen: entweder eigener Runner auf einem EU-Server nur für die Auslieferung, oder der Server holt das fertige Image selbst ab, sodass GitHub keinen Zugang zum Server braucht. |
-| M-11 | ◐ Entschieden 14.12.2026: GitHub, privates Repository (00-gemeinsam Abschn. 2). Offen: Git installieren, Konto und Repository anlegen. — Lokale Voraussetzungen: Der Ordner ist noch kein Git-Repository, und auf diesem Rechner ist `git` nicht installiert. Die Orga-Aufgabe „Git-Hosting“ blockiert F1 „sofort“. | Vor F1 erledigen. |
+| M-11 | ✅ **Erledigt 14.12.2026:** Git 2.56 installiert; privates Repository `janmueller-rdy/rdy` mit Hauptbranch `main`, Unterlagen unter `docs/`; Branch-Schutz (Ruleset) für `main` aktiv. Nach F1 noch die CI-Prüfungen als Pflicht-Statuschecks ins Ruleset aufnehmen. — Ursprünglicher Befund: Lokale Voraussetzungen: Der Ordner ist noch kein Git-Repository, und auf diesem Rechner ist `git` nicht installiert. Die Orga-Aufgabe „Git-Hosting“ blockiert F1 „sofort“. | Vor F1 erledigen. |
 
 ## 4. Hinweise
 
@@ -78,7 +78,7 @@ Schweregrade: **B** = blockiert (vor dem genannten Cluster klären) · **H** = h
 
 ## 6. Empfohlene Reihenfolge
 
-1. **Vor F1:** M-11 (Git).
+1. **Vor F1:** erledigt.
 2. **Vor F2:** ✅ alles erledigt.
 3. **Vor F4 / erstem Testagenten:** ✅ alles erledigt.
 4. **Vor Welle 2:** H-01 (rechtliche Klärung Gesundheitsdaten, gehört zur Orga-Aufgabe „juristisch prüfen“), H-02 (Umfang), H-04.
