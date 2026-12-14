@@ -16,8 +16,9 @@ Stand: 14.12.2026 · Phase 0 (MVP light) · Grundlage: Technischer Fahrplan zum 
 | 2 | C3 Vertrauenspersonen und Rechte | [specs/C3-vertrauenspersonen-rechte.md](specs/C3-vertrauenspersonen-rechte.md) | [tests/C3-vertrauenspersonen-rechte.md](tests/C3-vertrauenspersonen-rechte.md) | F4 |
 | 2 | C4 Feedback und Statistik | [specs/C4-feedback-statistik.md](specs/C4-feedback-statistik.md) | [tests/C4-feedback-statistik.md](tests/C4-feedback-statistik.md) | F4 |
 | 2 | C5 Datenschutz-Grundlagen | [specs/C5-datenschutz-grundlagen.md](specs/C5-datenschutz-grundlagen.md) | [tests/C5-datenschutz-grundlagen.md](tests/C5-datenschutz-grundlagen.md) | F4 |
-| 3 | C6 Ernstfall-Simulation | [specs/C6-ernstfall-simulation.md](specs/C6-ernstfall-simulation.md) | [tests/C6-ernstfall-simulation.md](tests/C6-ernstfall-simulation.md) | C3, C2 |
+| 3 | C6 Ernstfall-Simulation | [specs/C6-ernstfall-simulation.md](specs/C6-ernstfall-simulation.md) | [tests/C6-ernstfall-simulation.md](tests/C6-ernstfall-simulation.md) | C3 |
 | 3 | C7 Playbook | [specs/C7-playbook.md](specs/C7-playbook.md) | [tests/C7-playbook.md](tests/C7-playbook.md) | C1, C2, C3 |
+| optional | C6b Ernstfall-Meldung und Prüfung (nicht Teil der Schätzung, Entscheidung H-02) | [specs/C6b-ernstfall-meldung-pruefung.md](specs/C6b-ernstfall-meldung-pruefung.md) | [tests/C6b-ernstfall-meldung-pruefung.md](tests/C6b-ernstfall-meldung-pruefung.md) | C6 |
 | 4 | D1 Inbetriebnahme | [specs/D1-inbetriebnahme.md](specs/D1-inbetriebnahme.md) | [tests/D1-inbetriebnahme.md](tests/D1-inbetriebnahme.md) | alle + Orga |
 
 ## Ablauf je Cluster

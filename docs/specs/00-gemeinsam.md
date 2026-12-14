@@ -8,6 +8,8 @@ Diese Datei ist verbindlich für jeden Cluster. Widerspricht eine Cluster-Spezif
 
 Testnutzer prüfen mit **erfundenen Dokumenten**, ob rdy. ihnen einen Nutzen bringt. Alle Funktionen werden abgebildet; die Sicherheitsschicht des echten MVP (Ende-zu-Ende-Verschlüsselung, Identitätsprüfung, echte Nachweisprüfung) fehlt bewusst. In den MVP übernommen werden das Datenmodell, die Oberfläche und die Fachlogik in `src/modules`. Ob das MVP-Backend bei Next.js bleibt oder auf NestJS wechselt, ist offen und wird vor Phase 1 zusammen mit dem Entwurf der Verschlüsselung entschieden (Entscheidung H-03 vom 14.12.2026). Damit die Fachlogik in beiden Fällen mitziehen kann, gilt die Regel „Module ohne Framework“ in Abschnitt 3.
 
+**Personas statt eigener Daten (Entscheidung H-01 vom 14.12.2026):** Testnutzer spielen eine vorgegebene Persona und tragen ausschließlich deren erfundene Angaben ein – Willenseinträge, Dokumente und Nachrichten. Eigene Gesundheitsdaten (Art. 9 DSGVO), etwa eigene Behandlungswünsche oder die eigene Haltung zur Organspende, gehören nicht in die Testversion. Damit verarbeitet Phase 0 keine besonderen Kategorien personenbezogener Daten; echte Daten sind nur Konto (Name, E-Mail), Einladungen an andere Testnutzer, Feedback und Nutzungsstatistik. Die Steckbriefe liegen in `docs/testphase/personas.md` (Orga-Aufgabe vor D1); jeder Testnutzer erhält einen davon mit der Einladung. Die Oberfläche erinnert daran (C1 Nr. 4a, F3 Nr. 2, C5 Testbedingungen). Die juristische Prüfung (Orga) bekommt die Frage gestellt, ob diese Regel genügt.
+
 ## 2. Tech-Stack (fest)
 
 | Bereich | Festlegung |
@@ -69,7 +71,7 @@ src/
     access/             C3
     feedback/           C4
     privacy/            C5
-    emergency/          C6
+    emergency/          C6 (Erweiterung durch C6b, optional)
     playbook/           C7
     audit/              F2/F3 (Schreiben), C5 (Anzeige)
   db/                   Schema und Migrationen (nur F2 ändert hier, siehe Regel 6.3)
@@ -156,7 +158,7 @@ Die Stufen sind **kumulativ**: Je Person und Block gibt es genau eine Stufe, und
 | `ben@example.test` | Ben Beispiel | Vertrauensperson von Anna, Rechte gemischt | Sicht der Vertrauensperson |
 | `carla@example.test` | Carla Muster | Urheberin, ohne Bezug zu Anna | Datentrennung |
 | `admin@example.test` | Team rdy. | in `ADMIN_EMAILS` | Admin-Bereich |
-| `admin2@example.test` | Team rdy. 2 | in `ADMIN_EMAILS` | Vier-Augen-Freigabe (C6) |
+| `admin2@example.test` | Team rdy. 2 | in `ADMIN_EMAILS` | Vier-Augen-Freigabe (C6b, optional) |
 
 Passwort für alle aus der Umgebungsvariable `SEED_PASSWORD`.
 

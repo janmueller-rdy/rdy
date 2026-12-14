@@ -16,7 +16,12 @@ Grundlage: `docs/specs/F3-anmeldung.md` · Pflichtprüfungen: P-04, P-05, P-07, 
 | T-F3-08 | 04 | Passwort vergessen für Anna, Link öffnen, neues Passwort setzen, damit anmelden. | Erfolgreich; altes Passwort funktioniert nicht mehr. |
 | T-F3-09 | 04 | Denselben Link ein zweites Mal öffnen. | Ungültig. |
 | T-F3-10 | 04 | Link erzeugen, Systemzeit bzw. Ablauf auf > 60 Minuten setzen, öffnen. | Ungültig. |
-| T-F3-11 | 05 | 10 falsche Passwörter für Anna in kurzer Folge, dann das richtige. | Weiterhin abgelehnt mit Hinweis auf Wartezeit. |
+| T-F3-11 | 05 | Eigenes Konto per `factories`. 4 falsche Passwörter, dann das richtige. | Anmeldung erfolgreich; Zeile in `login_throttle` danach gelöscht. |
+| T-F3-11a | 05 | Eigenes Konto per `factories`. 5 falsche Passwörter, dann das richtige. | 5. Versuch und richtiges Passwort: `429` mit „Anmeldung nicht möglich. Prüfe deine Angaben oder versuche es in 15 Minuten erneut.“; `locked_until` ≈ jetzt + 15 Minuten; Protokolleintrag `auth.login_locked` ohne E-Mail in `meta`. |
+| T-F3-11b | 05 | Nach T-F3-11a `locked_until` per `time.backdate` in die Vergangenheit setzen, mit richtigem Passwort anmelden. | Erfolgreich. |
+| T-F3-11c | 05 | Konto wie in T-F3-11a sperren, dann Passwort über den E-Mail-Link zurücksetzen und mit dem neuen Passwort anmelden. | Erfolgreich, Sperre aufgehoben. |
+| T-F3-11d | 05, 10 | 5 Fehlversuche mit `niemand@example.test` (nicht registriert); Antworten mit T-F3-11a vergleichen. | Gleiche Codes und gleiche Meldung wie beim bestehenden Konto. |
+| T-F3-11e | 05 | Unit-Test `login-throttle`: 5 Fehlversuche mit 16 Minuten Abstand zwischen dem ersten und dem fünften. | Keine Sperre (Zeitfenster abgelaufen, Zähler beginnt neu). |
 | T-F3-12 | 06 | Abgemeldet `/app/willensakte` aufrufen. | Umleitung auf `/anmelden?weiter=/app/willensakte`; nach Anmeldung Rückkehr dorthin. |
 | T-F3-13 | 06 | Abgemeldet `GET /api/app/…` (beliebige vorhandene Route). | 401 ohne Daten. |
 | T-F3-14 | 06 | `weiter=https://example.com` an `/anmelden` anhängen, anmelden. | Keine Weiterleitung auf fremde Domain; Ziel ist `/app`. |

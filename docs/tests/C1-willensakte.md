@@ -27,6 +27,7 @@ Grundlage: `docs/specs/C1-willensakte.md` · Pflichtprüfungen: alle; P-01, P-02
 | T-C1-19 | 11 | `pnpm check:words`; Oberflächentexte von C1 auf „!“ durchsuchen. | Keine Treffer. |
 | T-C1-20 | – | Alle C1-Seiten bei 360 px und per Tastatur. | Bedienbar, kein horizontales Scrollen. |
 | T-C1-21 | – | `will.getSummary` für Anna (Unit-Test). | Werte passen zu den Seed-Daten. |
+| T-C1-22 | 12 | Übersicht und jede Block-Seite A–H öffnen. | Übersicht: „Du spielst in diesem Test eine erfundene Person. Alles, was du einträgst, gehört zu ihr.“; Hinweis „Bitte trage hier die Wünsche deiner Testperson ein, nicht deine eigenen.“ genau in A, D und E. |
 
 **Nutzertest-Fragen (manuell, für Testpersonen):** Verstehst du ohne Erklärung, was „leitend“ bedeutet? Fühlst du dich durch die Leitfragen geführt oder gedrängt?
 
