@@ -12,7 +12,7 @@ Ein leeres, lauffähiges Projekt, das jede weitere Session ohne Rückfragen aufs
 2. **Ordnerstruktur** wie in `00-gemeinsam.md`, Abschnitt 3. Leere Modulordner enthalten je eine `README.md` mit einem Satz zum Zweck.
 3. **`docker-compose.yml`** für die lokale Entwicklung:
    - `postgres` (Version 18, Image mit Versions-Tag), Volume, Healthcheck
-   - `garage` (S3-kompatibel), mit Init-Skript, das die Buckets `vault` und `exports` sowie einen Zugangsschlüssel anlegt
+   - `garage` (S3-kompatibel), mit Init-Skript, das die Buckets `vault` und `exports` sowie einen Zugangsschlüssel anlegt. Das offizielle Image `dxflrs/garage` enthält voraussichtlich nur das Programm, keine Shell (vor dem Bau prüfen). Deshalb: Healthcheck in Exec-Form ohne Shell (`["CMD", "/garage", "status"]`), und das Init-Skript läuft in einem eigenen kurzlebigen Dienst `garage-init` (kleines Image mit Shell, ruft die Garage-Admin-API bzw. `garage` über das Docker-Netz auf, `depends_on` mit `condition: service_healthy`). Die Anwendung wartet auf `garage-init` mit `condition: service_completed_successfully` (Hinweis N-07).
    - `mailpit` (SMTP auf 1025, Weboberfläche auf 8025)
 4. **`.env.example`** mit allen Variablen und einer Zeile Erklärung je Variable, mindestens: `DATABASE_URL`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET_VAULT`, `S3_BUCKET_EXPORTS`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `ADMIN_EMAILS`, `SEED_PASSWORD`, `TEST_DATABASE_URL`, `ANALYTICS_ENABLED`, `UMAMI_INTERNAL_URL`. Die Namen von Better Auth werden unverändert übernommen (Better Auth liest sie selbst); `BETTER_AUTH_URL` ist zugleich die öffentliche Adresse der Anwendung für Links in E-Mails. `src/lib/env.ts` prüft alle Variablen beim Start mit zod und bricht mit verständlicher Meldung ab, wenn eine fehlt (Entscheidung M-07).
 5. **Konfigurationsmodul** `src/lib/env.ts`: liest und prüft alle Variablen beim Start (z. B. mit zod). Fehlt eine Pflichtvariable, bricht der Start mit klarer Meldung ab.
@@ -35,7 +35,7 @@ Datenbanktabellen (F2), Anmeldung (F3), Gestaltung und Komponenten (F4), Playwri
 ## Akzeptanzkriterien
 
 - **AK-F1-01** Ein frischer Klon lässt sich nach README in höchstens 15 Minuten starten.
-- **AK-F1-02** `docker compose up -d` startet alle drei Dienste; alle melden „healthy“.
+- **AK-F1-02** `docker compose up -d` startet alle drei dauerhaften Dienste; alle melden „healthy“; `garage-init` hat sich mit Code 0 beendet.
 - **AK-F1-03** `/api/health` liefert 200 mit `db` und `storage` auf `ok`, wenn alles läuft.
 - **AK-F1-04** Ist Postgres gestoppt, liefert `/api/health` 503 mit `"db":"error"`; ist Garage gestoppt, `"storage":"error"`.
 - **AK-F1-05** Fehlt `DATABASE_URL`, bricht `pnpm dev` mit einer Meldung ab, die die Variable nennt.

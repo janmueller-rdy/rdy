@@ -25,6 +25,6 @@ Grundlage: `docs/specs/C6-ernstfall-simulation.md` · Pflichtprüfungen: alle; P
 | T-C6-24 | 11 | Während Annas Simulation als Ben: `POST /api/app/emergency/end`; danach als Anna Zustand prüfen. | Ben erhält `404` (er hat keinen eigenen offenen Fall); Annas Fall bleibt `aktiv`. |
 | T-C6-25 | – | Alle C6-Seiten bei 360 px und per Tastatur. | Bedienbar. |
 
-**Nutzertest-Fragen (manuell, besonders wichtig):** Wie hat es sich angefühlt, die Simulation auszulösen? Was hat die Vertrauensperson als Erstes gesucht? Fehlte ihr etwas, um handeln zu können?
+**Nutzertest-Fragen (manuell, besonders wichtig):** Wie hat es sich angefühlt, die Simulation auszulösen? Was hat die Vertrauensperson als Erstes gesucht? Fehlte ihr etwas, um handeln zu können? Hätte sie sich in diesem Moment eine Person von rdy. gewünscht, die begleitet – und wofür genau (Hinweis N-09, menschliche Begleitung ist in Phase 0 nicht enthalten)?
 
 **Abnahme:** alle automatisierten Testfälle bestanden.

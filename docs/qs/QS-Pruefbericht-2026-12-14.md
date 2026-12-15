@@ -58,15 +58,15 @@ Schweregrade: **B** = blockiert (vor dem genannten Cluster klären) · **H** = h
 
 ## 4. Hinweise
 
-- **N-01** Fahrplan, Datenmodell: `will_version` mit „Zustand (aktuell, bestätigt, veraltet, ersetzt)“. In den Spezifikationen liegt der Status am Eintrag. Die Spezifikation ist schlüssiger, den Fahrplan nachziehen.
-- **N-02** Fahrplan nennt eigene Module `party` und `backoffice`, die Spezifikationen nicht. Für Phase 0 in Ordnung, im ADR (H-03) festhalten.
-- **N-03** F2-Ziel „inkl. Spalten für das MVP“: `wrapped_key` ist da, öffentlicher Schlüssel und verpackter persönlicher Schlüssel je Person fehlen (Fahrplan: Tabelle `account`). Das ist kein Problem für Phase 0, aber die Aussage „ohne Neubau“ wird schwächer.
-- **N-04** 00-gemeinsam 7 nennt „Staging“. Phase 0 hat laut D1 keine Staging-Umgebung.
-- **N-05** S3 im Betrieb: Fahrplan verlangt serverseitige Verschlüsselung des Anbieters, D1 erwähnt sie nicht. Ebenso fehlt die Verschlüsselung des Postgres-Volumes.
-- **N-06** `Content-Disposition` mit Umlauten braucht `filename*` (RFC 5987). Sonst scheitert T-C2-11 bei „Patientenverfügung“.
-- **N-07** Garage-Container: Bitte prüfen, ob das offizielle Image eine Shell bzw. ein Werkzeug für den Healthcheck enthält. Sonst ist AK-F1-02 nur mit einem Hilfscontainer erfüllbar.
-- **N-08** Spezifikationen und Testprotokolle stammen erkennbar aus derselben Feder und vom selben Zeitpunkt. Die Unabhängigkeit des Testagenten bezieht sich daher nur auf den Code, nicht auf das Testorakel. Dieser Bericht ist ein Ersatz dafür. Für C3 und C6 (Rechte, Ernstfall) lohnt eine zweite menschliche Durchsicht.
-- **N-09** Strategisch: Die Funktionslogik nennt die menschliche Begleitung Teil der „kleinsten vollständigen Ausprägung“ (Welle 1). Phase 0 testet nur die digitale Ebene. Ob der Begleiter fehlt, sollte als Nutzertest-Frage aufgenommen werden.
+- **N-01** ✅ Vorschlag im Fahrplan (Zustand am Eintrag, nicht an der Version). — Fahrplan, Datenmodell: `will_version` mit „Zustand (aktuell, bestätigt, veraltet, ersetzt)“. In den Spezifikationen liegt der Status am Eintrag. Die Spezifikation ist schlüssiger, den Fahrplan nachziehen.
+- **N-02** ✅ In 00-gemeinsam Abschn. 1 bei der offenen Backend-Entscheidung vermerkt. — Fahrplan nennt eigene Module `party` und `backoffice`, die Spezifikationen nicht. Für Phase 0 in Ordnung, im ADR (H-03) festhalten.
+- **N-03** ✅ F2-Ziel ehrlich formuliert: Schlüssel je Person kommen mit dem Verschlüsselungsentwurf vor Phase 1. — F2-Ziel „inkl. Spalten für das MVP“: `wrapped_key` ist da, öffentlicher Schlüssel und verpackter persönlicher Schlüssel je Person fehlen (Fahrplan: Tabelle `account`). Das ist kein Problem für Phase 0, aber die Aussage „ohne Neubau“ wird schwächer.
+- **N-04** ✅ 00-gemeinsam 7: „nur lokal und im CI“. — 00-gemeinsam 7 nennt „Staging“. Phase 0 hat laut D1 keine Staging-Umgebung.
+- **N-05** ✅ D1 Nr. 6a (SSE der Buckets, LUKS für das Postgres-Volume), T-D1-07b. — S3 im Betrieb: Fahrplan verlangt serverseitige Verschlüsselung des Anbieters, D1 erwähnt sie nicht. Ebenso fehlt die Verschlüsselung des Postgres-Volumes.
+- **N-06** ✅ C2 Nr. 9 mit `filename*` (RFC 5987/6266) und ASCII-Ersatz, T-C2-11a. — `Content-Disposition` mit Umlauten braucht `filename*` (RFC 5987). Sonst scheitert T-C2-11 bei „Patientenverfügung“.
+- **N-07** ✅ F1: Healthcheck in Exec-Form, Init in eigenem Dienst `garage-init`; AK-F1-02, T-F1-02. — Garage-Container: Bitte prüfen, ob das offizielle Image eine Shell bzw. ein Werkzeug für den Healthcheck enthält. Sonst ist AK-F1-02 nur mit einem Hilfscontainer erfüllbar.
+- **N-08** ✅ README: zweite menschliche Durchsicht von Spezifikation und Testprotokoll vor C3 und C6. — Spezifikationen und Testprotokolle stammen erkennbar aus derselben Feder und vom selben Zeitpunkt. Die Unabhängigkeit des Testagenten bezieht sich daher nur auf den Code, nicht auf das Testorakel. Dieser Bericht ist ein Ersatz dafür. Für C3 und C6 (Rechte, Ernstfall) lohnt eine zweite menschliche Durchsicht.
+- **N-09** ✅ Nutzertest-Frage zur menschlichen Begleitung im Protokoll C6. — Strategisch: Die Funktionslogik nennt die menschliche Begleitung Teil der „kleinsten vollständigen Ausprägung“ (Welle 1). Phase 0 testet nur die digitale Ebene. Ob der Begleiter fehlt, sollte als Nutzertest-Frage aufgenommen werden.
 
 ## 5. Was gut ist
 

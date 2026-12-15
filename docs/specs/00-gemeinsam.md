@@ -6,7 +6,7 @@ Diese Datei ist verbindlich für jeden Cluster. Widerspricht eine Cluster-Spezif
 
 ## 1. Zweck der Testversion
 
-Testnutzer prüfen mit **erfundenen Dokumenten**, ob rdy. ihnen einen Nutzen bringt. Alle Funktionen werden abgebildet; die Sicherheitsschicht des echten MVP (Ende-zu-Ende-Verschlüsselung, Identitätsprüfung, echte Nachweisprüfung) fehlt bewusst. In den MVP übernommen werden das Datenmodell, die Oberfläche und die Fachlogik in `src/modules`. Ob das MVP-Backend bei Next.js bleibt oder auf NestJS wechselt, ist offen und wird vor Phase 1 zusammen mit dem Entwurf der Verschlüsselung entschieden (Entscheidung H-03 vom 14.12.2026). Damit die Fachlogik in beiden Fällen mitziehen kann, gilt die Regel „Module ohne Framework“ in Abschnitt 3.
+Testnutzer prüfen mit **erfundenen Dokumenten**, ob rdy. ihnen einen Nutzen bringt. Alle Funktionen werden abgebildet; die Sicherheitsschicht des echten MVP (Ende-zu-Ende-Verschlüsselung, Identitätsprüfung, echte Nachweisprüfung) fehlt bewusst. In den MVP übernommen werden das Datenmodell, die Oberfläche und die Fachlogik in `src/modules`. Ob das MVP-Backend bei Next.js bleibt oder auf NestJS wechselt, ist offen und wird vor Phase 1 zusammen mit dem Entwurf der Verschlüsselung entschieden (Entscheidung H-03 vom 14.12.2026). Damit die Fachlogik in beiden Fällen mitziehen kann, gilt die Regel „Module ohne Framework“ in Abschnitt 3. Der Fahrplan nennt für das MVP zusätzlich die Module `party` und `backoffice`; in Phase 0 stecken sie in `identity` bzw. in den Admin-Seiten von C4 und C6b und werden bei dieser Entscheidung mit zugeschnitten (Hinweis N-02).
 
 **Personas statt eigener Daten (Entscheidung H-01 vom 14.12.2026):** Testnutzer spielen eine vorgegebene Persona und tragen ausschließlich deren erfundene Angaben ein – Willenseinträge, Dokumente und Nachrichten. Eigene Gesundheitsdaten (Art. 9 DSGVO), etwa eigene Behandlungswünsche oder die eigene Haltung zur Organspende, gehören nicht in die Testversion. Damit verarbeitet Phase 0 keine besonderen Kategorien personenbezogener Daten; echte Daten sind nur Konto (Name, E-Mail), Einladungen an andere Testnutzer, Feedback und Nutzungsstatistik. Die Steckbriefe liegen in `docs/testphase/personas.md` (Orga-Aufgabe vor D1); jeder Testnutzer erhält einen davon mit der Einladung. Die Oberfläche erinnert daran (C1 Nr. 4a, F3 Nr. 2, C5 Testbedingungen). Die juristische Prüfung (Orga) bekommt die Frage gestellt, ob diese Regel genügt.
 
@@ -150,7 +150,7 @@ Die Stufen sind **kumulativ**: Je Person und Block gibt es genau eine Stufe, und
    - Unter `/admin/**` und `/api/admin/**` erhalten alle Nicht-Admins `404`, auch nicht angemeldete (Entscheidung M-08). Ohne Anmeldung öffentlich sind nur `/api/auth/**` und `/api/health`.
 10. **Selektoren für Tests:** Tests finden Elemente über ihre Rolle und die in der Spezifikation genannte deutsche Beschriftung (`getByRole('button', { name: 'Stand festhalten' })`). Wo es keine eindeutige Beschriftung gibt (Listenzeilen, Karten, Badges), setzt die Entwicklung `data-testid="<cluster>-<element>[-<id>]"`, z. B. `data-testid="c1-entry-<id>"`, `data-testid="c1-block-card-A"`. Beschriftungen aus der Spezifikation zu ändern, ist eine Änderung der Spezifikation.
 
-## 7. Testkonten (Seed, nur lokal und Staging)
+## 7. Testkonten (Seed, nur lokal und im CI; Phase 0 hat keine Staging-Umgebung)
 
 | Konto | Name | Rolle | Zweck |
 | --- | --- | --- | --- |

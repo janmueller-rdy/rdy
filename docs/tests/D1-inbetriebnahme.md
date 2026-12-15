@@ -15,6 +15,7 @@ Grundlage: `docs/specs/D1-inbetriebnahme.md` · Pflichtprüfungen: alle, gegen d
 | T-D1-06 | 03 | Registrierungs- und Einladungsmail an Postfächer bei mindestens zwei großen Anbietern (z. B. Gmail, GMX/Web.de); Kopfzeilen prüfen. | Zustellung im Posteingang; SPF, DKIM, DMARC „pass“. |
 | T-D1-07 | 04 | Als `qa-anna` PDF hochladen und herunterladen; Prüfsumme vergleichen. | Identisch. |
 | T-D1-07a | 04 | Upload-Adresse für eine kleine Datei anfordern und per `curl` eine größere Datei bzw. einen anderen `Content-Type` an IONOS senden. | IONOS lehnt beide ab (sonst Umstellung auf Presigned POST laut C2 Nr. 4). |
+| T-D1-07b | 02 | (m) Bucket-Einstellungen bei IONOS ansehen; auf dem Server `lsblk -f` und Einhängepunkt des Postgres-Volumes prüfen. | Serverseitige Verschlüsselung aktiv (oder Lücke in `BETRIEB.md` vermerkt); Postgres-Daten auf einem `crypto_LUKS`-Datenträger. |
 | T-D1-08 | 04 | Bucket-URLs von `vault`, `exports`, `backups` ohne Zugangsdaten aufrufen. | Zugriff verweigert. |
 | T-D1-09 | 04 | Upload von einer fremden Origin (z. B. Testseite auf anderer Domain) versuchen. | Durch CORS blockiert. |
 | T-D1-10 | 05 | (m) Absichtlich defektes Image ausliefern (Health-Check schlägt fehl). | Automatische Rückkehr zum vorigen Image; Anwendung bleibt erreichbar. |
