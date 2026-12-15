@@ -6,7 +6,7 @@ Grundlage: `docs/specs/F1-projektgeruest.md` · Pflichtprüfungen: P-07, P-09 (�
 
 | ID | AK | Schritte | Erwartetes Ergebnis |
 | --- | --- | --- | --- |
-| T-F1-01 | 01 | Repo frisch klonen, README Schritt für Schritt befolgen, Zeit messen. | Anwendung läuft unter `APP_URL`; Dauer ≤ 15 Minuten; keine Schritte außerhalb der README nötig. |
+| T-F1-01 | 01 | Repo frisch klonen, README Schritt für Schritt befolgen, Zeit messen. | Anwendung läuft unter `BETTER_AUTH_URL`; Dauer ≤ 15 Minuten; keine Schritte außerhalb der README nötig. |
 | T-F1-02 | 02 | `docker compose up -d`, dann `docker compose ps`. | `postgres`, `garage`, `mailpit` mit Status „healthy“. |
 | T-F1-03 | 03 | `GET /api/health`. | 200, Antwort `{"status":"ok","db":"ok","storage":"ok"}`. |
 | T-F1-04 | 04 | `docker compose stop postgres`, `GET /api/health`; danach Postgres starten, Garage stoppen, erneut aufrufen. | Erst 503 mit `"db":"error"`, dann 503 mit `"storage":"error"`. Kein Absturz der Anwendung. |

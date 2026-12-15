@@ -1,6 +1,6 @@
 # C6 – Ernstfall-Simulation und Rollenwechsel
 
-Welle 3 · Braucht: C3 · Parallel: ja, mit C7 · Modul: `src/modules/emergency`, Routen `src/app/(app)/app/ernstfall/**`, `src/app/(app)/app/vertrauenspersonen/[partyId]/vorschau/**`
+Welle 3 · Braucht: C1–C5 (C3 für Rechte, C4 für die Rückfrage; Testprotokoll setzt Welle 2 vollständig voraus) · Parallel: ja, mit C7 · Modul: `src/modules/emergency`, Routen `src/app/(app)/app/ernstfall/**`, `src/app/(app)/app/vertrauenspersonen/[partyId]/vorschau/**`
 
 ## Ziel
 

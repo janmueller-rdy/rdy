@@ -9,7 +9,7 @@ Das vollständige Datenbankschema der Testversion, inklusive der Tabellen und Sp
 ## Umfang
 
 1. **Drizzle-Schema** in `src/db/schema/*.ts`, eine Datei je Modul.
-2. **Enums** als PostgreSQL-Enums mit den Werten aus `00-gemeinsam.md`, Abschnitt 4: `block`, `category`, `priority`, `binding`, `entry_status`, `origin`, `level`, `role`, `case_state`, zusätzlich `feedback_kind` (`allgemein`, `simulation`) und `consent_kind` (`datenschutz`, `testbedingungen`).
+2. **Enums** als PostgreSQL-Enums mit den Werten aus `00-gemeinsam.md`, Abschnitt 4: `block`, `category`, `priority`, `binding`, `entry_status`, `origin`, `level`, `role`, `case_state`, zusätzlich `feedback_kind` (`allgemein`, `simulation`), `consent_kind` (`datenschutz`, `testbedingungen`), `document_status` (`ausstehend`, `bereit`) und `mail_kind` (`verify_email`, `password_reset`, `invitation`, `other`).
 3. **Tabellen** (alle mit `id uuid` als Primärschlüssel, außer `audit_event`; Zeitstempel `timestamptz`, Standard `now()`):
 
 | Tabelle | Spalten (Auswahl, Pflicht fett) | Hinweise |

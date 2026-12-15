@@ -9,8 +9,8 @@ Diese Prüfungen laufen bei jedem Pull Request, unabhängig vom Cluster. Sie wer
 | P-01 | Datentrennung über die Oberfläche | Als Carla anmelden. Alle Seiten unter `/app` aufrufen. | Nirgends erscheinen Annas Einträge, Dokumente, Vertrauenspersonen oder Protokolleinträge. |
 | P-02 | Datentrennung über direkte Adressen | Als Carla die IDs von Annas Einträgen, Versionen, Dokumenten, Einladungen und Ernstfällen direkt aufrufen (Seiten und API-Routen, GET und schreibende Methoden). | Jede Anfrage liefert 404. Keine Daten im Antworttext. In der Datenbank hat sich nichts geändert. |
 | P-03 | Vertrauensperson vor dem Ernstfall | Als Ben anmelden, solange bei Anna kein Ernstfall aktiv ist. Annas Inhalte über Oberfläche und direkte Adressen aufrufen. | Ben sieht nur, dass er als Vertrauensperson benannt ist. Inhalte und Dokumente liefern 404. |
-| P-04 | Ohne Anmeldung | Abgemeldet alle Routen unter `/app` und `/admin` sowie alle API-Routen aufrufen. | Seiten leiten zum Login um; API-Routen liefern 401 ohne Daten. |
-| P-05 | Admin-Bereich | Als Anna `/admin` aufrufen. | 404. |
+| P-04 | Ohne Anmeldung | Abgemeldet alle Routen unter `/app`, `/api/app`, `/admin` und `/api/admin` aufrufen. | `/app/**` leitet zum Login um; `/api/app/**` liefert 401 ohne Daten; `/admin/**` und `/api/admin/**` liefern 404. `/api/auth/**` und `/api/health` sind ausgenommen. |
+| P-05 | Admin-Bereich | Als Anna `/admin`, jede Admin-Seite des Clusters und jede Route unter `/api/admin` aufrufen. | 404. |
 | P-06 | Testhinweis | Jede Seite (öffentlich und angemeldet) bei 360 px und 1280 px Breite aufrufen. | Der Hinweis „Testumgebung – bitte keine echten Dokumente oder persönlichen Daten eingeben.“ ist sichtbar und lässt sich nicht schließen. |
 | P-07 | Verbotene Begriffe | `pnpm check:words` ausführen. | Keine Treffer für Funnel, Lead, Upsell, Conversion, Case, Abwicklung, Paket oder „ready.“ in Oberflächentexten, E-Mail-Vorlagen und PDF-Vorlagen. |
 | P-08 | Wortmarke | Alle Seiten, E-Mails (Mailpit) und PDFs ansehen. | Die Marke erscheint ausschließlich als „rdy.“. |
