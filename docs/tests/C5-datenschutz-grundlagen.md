@@ -6,8 +6,8 @@ Grundlage: `docs/specs/C5-datenschutz-grundlagen.md` · Pflichtprüfungen: alle;
 
 | ID | AK | Schritte | Erwartetes Ergebnis |
 | --- | --- | --- | --- |
-| T-C5-01 | 01 | Abgemeldet `/datenschutz` und `/testbedingungen`. | Erreichbar; Entwurfsmarkierung oben; alle Pflichtpunkte vorhanden. |
-| T-C5-02 | 01 | Fußbereich auf Start, Anmeldung und einer `/app`-Seite. | Links zu beiden Seiten. |
+| T-C5-01 | 01 | Abgemeldet `/datenschutz`, `/testbedingungen` und `/impressum`. | Erreichbar; Entwurfsmarkierung oben; alle Pflichtpunkte vorhanden, im Datenschutz auch Server-Protokolle mit Speicherdauer; Impressum mit allen Feldern nach § 5 DDG (Platzhalter). |
+| T-C5-02 | 01 | Fußbereich auf Start, Anmeldung und einer `/app`-Seite. | Links zu allen drei Seiten. |
 | T-C5-03 | 02 | Version Datenschutz auf `0.2` erhöhen, als Anna `/app` aufrufen. | Zwischenseite mit Zustimmung; ohne Zustimmung kein Zugriff auf `/app/**`; nach Zustimmung neue `consent`-Zeile mit `0.2`. |
 | T-C5-04 | 03 | Anzeigename auf „Anna B.“ ändern; leer bzw. 81 Zeichen versuchen. | Änderung sichtbar in der Kopfzeile; ungültige Eingaben abgelehnt. |
 | T-C5-05 | 03 | Passwort ändern mit falschem aktuellen Passwort; dann korrekt. | Erst abgelehnt, dann geändert; neue Anmeldung mit neuem Passwort. |

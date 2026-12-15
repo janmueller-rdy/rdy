@@ -32,5 +32,7 @@ Grundlage: `docs/specs/F3-anmeldung.md` · Pflichtprüfungen: P-04, P-05, P-07, 
 | T-F3-19 | 10 | Anmelden mit unbekannter E-Mail und mit bekannter E-Mail + falschem Passwort. | Identische Fehlermeldung. |
 | T-F3-20 | – | Cookie-Attribute im Browser prüfen. | `HttpOnly`, `SameSite=Lax`; außerhalb von localhost `Secure`. |
 | T-F3-21 | – | `/admin` als Admin und als Anna aufrufen. | Admin: Seite (Platzhalter); Anna: 404. |
+| T-F3-22 | 11 | Eigenes Konto per `factories`; „Passwort vergessen“ 4-mal hintereinander für dieselbe Adresse; Mailpit prüfen. | 4-mal dieselbe Antwort im Browser; genau 3 Mails in Mailpit. |
+| T-F3-23 | 11 | „Passwort vergessen“ für `niemand@example.test` 4-mal. | Gleiche Antworten wie in T-F3-22; keine Mail; `mail_throttle` enthält keine Adresse im Klartext. |
 
 **Abnahme:** alle Testfälle bestanden.

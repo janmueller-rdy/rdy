@@ -11,10 +11,11 @@ Testnutzer wissen, was mit ihren Daten geschieht, können alles exportieren und 
 ### Texte
 
 1. Seiten `/datenschutz` und `/testbedingungen` mit **Entwurfstexten**, oben deutlich markiert: „Entwurf – juristische Prüfung ausstehend“. Inhalte mindestens:
-   - Datenschutz: Verantwortlicher (Platzhalter), welche Daten (Konto, Willensdaten, Dokumente, Feedback, anonyme Nutzungsstatistik), Zweck (Test des Produkts), Speicherort (EU, Anbieter als Platzhalter), Dauer (bis Ende der Testphase, dann vollständige Löschung), Rechte (Auskunft, Export, Löschung, Widerruf), Kontakt.
+   - Datenschutz: Verantwortlicher (Platzhalter), welche Daten (Konto, Willensdaten, Dokumente, Feedback, anonyme Nutzungsstatistik, Server-Protokolle mit IP-Adressen und ihre Speicherdauer laut D1), Zweck (Test des Produkts), Speicherort (EU, Anbieter als Platzhalter), Dauer (bis Ende der Testphase, dann vollständige Löschung), Rechte (Auskunft, Export, Löschung, Widerruf), Kontakt.
    - Testbedingungen: Testnutzer spielen eine vorgegebene Persona; nur erfundene Dokumente und Angaben, ausdrücklich keine eigenen Gesundheitsdaten (H-01); keine Verfügbarkeitszusage, keine Rechtsberatung, Ende der Testphase mit Löschung, Feedback darf ausgewertet werden.
 2. Versionsnummern in `src/modules/privacy/versions.ts` (aus F3). Ändert sich eine Version, muss jeder Nutzer beim nächsten Aufruf von `/app` auf einer Zwischenseite erneut zustimmen; erst dann geht es weiter.
-3. Links zu beiden Seiten im Fußbereich jeder Seite.
+2a. **Impressum** `/impressum` (Entscheidung M-10 vom 14.12.2026): Angaben nach § 5 DDG als Platzhalter in `src/modules/privacy/impressum.ts` (Name, Anschrift, E-Mail, ggf. Register und USt-ID), markiert wie die Entwurfstexte. Die echten Angaben trägt die Orga vor D1 ein. Ohne Anmeldung erreichbar.
+3. Links zu Datenschutz, Testbedingungen und Impressum im Fußbereich jeder Seite, auch vor der Anmeldung.
 
 ### Einstellungen `/app/einstellungen`
 
@@ -67,7 +68,7 @@ Endgültige Rechtstexte, Cookie-Banner (nicht nötig, da keine Cookies außer de
 
 ## Akzeptanzkriterien
 
-- **AK-C5-01** Beide Textseiten sind öffentlich erreichbar, als Entwurf markiert und enthalten die genannten Punkte.
+- **AK-C5-01** Datenschutz, Testbedingungen und Impressum sind öffentlich erreichbar, als Entwurf markiert und enthalten die genannten Punkte; alle drei sind im Fußbereich verlinkt.
 - **AK-C5-02** Eine Erhöhung der Version erzwingt beim nächsten Aufruf von `/app` die erneute Zustimmung.
 - **AK-C5-03** Profilname und Passwort lassen sich ändern.
 - **AK-C5-04** Der Export enthält alle genannten Dateien vollständig und korrekt; Dokumente sind byte-identisch.

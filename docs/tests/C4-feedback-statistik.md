@@ -19,7 +19,7 @@ Grundlage: `docs/specs/C4-feedback-statistik.md` · Pflichtprüfungen: alle
 | T-C4-11 | 06 | CSV exportieren, in Excel öffnen (oder Inhalt prüfen: BOM, Semikolon, Anführungszeichen bei Zeilenumbrüchen). | Umlaute korrekt, eine Zeile je Rückmeldung, Text mit Zeilenumbruch bleibt in einer Zelle. |
 | T-C4-12 | 07 | Willensakte, Block-Seite, Einladungslink aufrufen; Umami-Dashboard prüfen. | Seitenaufrufe mit Platzhaltern statt IDs; Einladungslink ohne Token. |
 | T-C4-13 | 07 | Eintrag anlegen, Dokument hochladen, Feedback senden. | Ereignisse `will_entry_created` (mit Block), `document_uploaded` (mit Typ), `feedback_sent`; keine Namen, Titel oder Texte in den Eigenschaften. |
-| T-C4-14 | 08 | Cookies im Browser nach mehreren Seitenaufrufen prüfen; Netzwerkprotokoll prüfen. | Keine Statistik-Cookies; alle Anfragen an die eigene Domain. |
+| T-C4-14 | 08 | Cookies im Browser nach mehreren Seitenaufrufen prüfen; Netzwerkprotokoll prüfen. | Keine Statistik-Cookies; alle Anfragen an die eigene Domain, Statistik-Anfragen nur an `/stats/script.js` und `/stats/api/send`. |
 | T-C4-15 | 09 | Mit `ANALYTICS_ENABLED=false` Seiten aufrufen und Aktionen ausführen. | Kein Skript im HTML, keine Anfragen an Umami. |
 | T-C4-16 | – | Feedback-Texte auf verbotene Begriffe in der Oberfläche prüfen (`check:words`). | Keine Treffer. |
 

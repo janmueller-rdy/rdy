@@ -30,7 +30,7 @@ Testnutzer können jederzeit mit wenig Aufwand rückmelden, was hilft, fehlt ode
 ### Nutzungsstatistik
 
 10. Umami als zusätzlicher Dienst in `docker-compose.yml` (eigene Datenbank in derselben Postgres-Instanz), erreichbar lokal auf eigenem Port.
-11. Einbindung des Umami-Skripts aus der eigenen Domain (kein externer Server), ohne Cookies.
+11. Einbindung des Umami-Skripts aus der eigenen Domain (kein externer Server), ohne Cookies. **Gleiche Origin über Rewrite** (Entscheidung M-04 vom 14.12.2026): `next.config` leitet `/stats/script.js` und `/stats/api/send` an den Umami-Dienst weiter (Ziel aus `UMAMI_INTERNAL_URL`); das Skript-Tag lädt `/stats/script.js` mit `data-host-url="/stats"`. Der Browser spricht nie mit einer anderen Domain, die CSP braucht keine Ausnahme. Das Umami-Dashboard ist nicht öffentlich: lokal über den eigenen Port, in D1 nur per SSH-Tunnel.
 12. Seitenaufrufe mit bereinigten Pfaden (keine IDs, keine Tokens). Einladungs- und Passwortlinks werden nie mit Token erfasst.
 13. Ereignisse über `track(event)` in `src/modules/feedback/track.ts`, ohne personenbezogene Eigenschaften:
     - `will_entry_created` (Eigenschaft: Block)

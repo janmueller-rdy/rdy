@@ -74,7 +74,7 @@ Ein einheitlicher App-Rahmen mit rdy.-Gestaltung, gemeinsamen Komponenten und Pl
     - `factories` – `createUser({ name, email, verified })`, `createEntries(willFileId, n, values)`, `createDocuments(willFileId, n, sizeBytes)` (legt Zeilen und Objekte direkt an), `createTrustee(ownerParty, email, levels)`, `createEmergency(willFileId, state)`
     - `SEED` – Re-Export der festen IDs aus `src/db/seed/ids.ts`
     - **Ein-Admin-Konfiguration:** zusätzliches Playwright-Projekt `single-admin` mit eigenem Webserver (anderer Port, `ADMIN_EMAILS=admin@example.test`); nur Tests mit dem Tag `@single-admin` laufen dort.
-15. **Pflichtprüfungen automatisieren** in `e2e/00-pflicht/` (P-01 bis P-13 aus `docs/tests/00-pflichtpruefungen.md`). Prüfungen für noch fehlende Funktionen werden mit `test.skip` und Verweis auf den Cluster markiert. **Der Testagent** des jeweiligen Clusters entfernt dessen `skip`s in Phase A; der Entwicklungsagent ändert diese Dateien nicht.
+15. **Pflichtprüfungen automatisieren** in `e2e/00-pflicht/` (P-01 bis P-14 aus `docs/tests/00-pflichtpruefungen.md`). Für P-14 eine automatische Fixture in `e2e/helpers/`, die in jedem Test Konsolenmeldungen zu CSP-Verstößen sammelt und den Test dann fehlschlagen lässt. Prüfungen für noch fehlende Funktionen werden mit `test.skip` und Verweis auf den Cluster markiert. **Der Testagent** des jeweiligen Clusters entfernt dessen `skip`s in Phase A; der Entwicklungsagent ändert diese Dateien nicht.
 16. **CI erweitern:** Docker-Dienste starten, migrieren, seeden, Playwright (beide Projekte) ausführen, Bericht als Artefakt speichern.
 
 ## Nicht im Umfang

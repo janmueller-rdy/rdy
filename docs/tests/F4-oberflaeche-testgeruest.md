@@ -19,7 +19,7 @@ Grundlage: `docs/specs/F4-oberflaeche-testgeruest.md` · Pflichtprüfungen: alle
 | T-F4-11 | 07 | In der CI einen Pull Request öffnen. | Playwright-Schritt läuft, Bericht als Artefakt verfügbar. |
 | T-F4-12 | 07 | Je ein Test mit `asAnna`, `asBen`, `asCarla`, `asAdmin`, `asAdmin2`. | Jeweils als richtige Person angemeldet (Name in der Kopfzeile). |
 | T-F4-13 | 07 | Zwei Testläufe nacheinander. | Zweiter Lauf startet mit frischem Seed; Ergebnisse unabhängig vom ersten. |
-| T-F4-14 | 08 | Ordner `e2e/00-pflicht/` prüfen. | Je ein Test für P-01 bis P-13; übersprungene mit Verweis auf den zuständigen Cluster. |
+| T-F4-14 | 08 | Ordner `e2e/00-pflicht/` prüfen. | Je ein Test für P-01 bis P-14; übersprungene mit Verweis auf den zuständigen Cluster. |
 | T-F4-15 | 09 | Netzwerkprotokoll beim Laden von Start und Übersicht. | Nur Anfragen an die eigene Domain. |
 | T-F4-16 | – | Kontrast von Text auf Beige, Weiß auf Petrol, Nebentext prüfen. | Mindestens 4,5 : 1. |
 | T-F4-17 | – | 404-Seite und erzwungener 500-Fehler. | Seiten im rdy.-Stil, ohne Stacktrace. |
