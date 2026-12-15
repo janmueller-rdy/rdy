@@ -19,6 +19,7 @@ Diese Prüfungen laufen bei jedem Pull Request, unabhängig vom Cluster. Sie wer
 | P-11 | Barrierefreiheit | axe-core auf Start, Login, Übersicht, Willensakte, Dokumente, Vertrauenspersonen, Ernstfall, Playbook. | Keine Verstöße der Stufe „critical“ oder „serious“. |
 | P-12 | Protokoll | Als Anna einen Eintrag anlegen, ein Dokument herunterladen, ein Recht ändern. Tabelle `audit_event` prüfen. | Für jede Aktion genau ein Eintrag mit Akteur, Zeit, Aktion, Ziel. Das Aufrufen ihrer eigenen Seiten durch Anna erzeugt keine Einträge. `meta` enthält keine Namen, E-Mail-Adressen oder Inhalte. |
 | P-13 | Protokoll unveränderlich | Per SQL versuchen, ein `audit_event` zu ändern, zu löschen und die Tabelle zu leeren (ohne `rdy.allow_audit_delete`). | Die Datenbank verweigert alle drei Versuche. |
+| P-14 | Sicherheitsrichtlinie (CSP) | Jede Seite des Clusters aufrufen und bedienen; Browserkonsole und Antwort-Header prüfen (automatisch über eine Playwright-Fixture aus F4, die Konsolenmeldungen zu CSP-Verstößen als Fehler wertet). | Header `Content-Security-Policy` mit Nonce, ohne `unsafe-inline`/`unsafe-eval` bei Skripten; keine CSP-Verstöße in der Konsole. Gilt ab dem Cluster, der die CSP einführt (D1 Nr. 5; die Umsetzung in `src/proxy.ts` gehört zu F3). |
 
 ## Ergebnisbericht
 

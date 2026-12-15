@@ -18,7 +18,7 @@ Die Urheberin benennt Vertrauenspersonen und legt pro Themenblock fest, was jede
    - acht `permission`-Zeilen mit `level = keine`
    - `invitation` mit zufälligem Token (32 Byte, URL-sicher), gespeichert als SHA-256-Hash, gültig 14 Tage
    - E-Mail an die Person (Vorlage unten)
-4. Aktionen: „Einladung erneut senden“ (neues Token, altes ungültig), „Einladung widerrufen“, „Vertrauensperson entfernen“ (mit Nachfrage; setzt `valid_to` an der Rolle, löscht Rechte, widerruft offene Einladung).
+4. Aktionen: „Einladung erneut senden“ (neues Token, altes ungültig; Mailbegrenzung aus F3 gilt für Hinzufügen und erneut Senden: höchstens 20 Einladungsmails je Konto und 24 Stunden, höchstens 3 je Empfänger und Stunde, sonst `429` mit der Meldung aus F3; dann wird kein neues Token erzeugt und nichts angelegt), „Einladung widerrufen“, „Vertrauensperson entfernen“ (mit Nachfrage; setzt `valid_to` an der Rolle, löscht Rechte, widerruft offene Einladung).
 
 ### Rechte `/app/vertrauenspersonen/[partyId]`
 
@@ -87,7 +87,7 @@ Initiator-Rolle, Aufsichtsperson, Identitätsprüfung, Benachrichtigung im Ernst
 - **AK-C3-01** Vertrauenspersonen lassen sich hinzufügen; Einladung kommt per E-Mail mit funktionierendem Link.
 - **AK-C3-02** Grenzen und Validierung: 10 aktive Personen, keine eigene E-Mail, gültige E-Mail, Name Pflicht.
 - **AK-C3-03** Einladung annehmen funktioniert für bestehende und neue Konten; falsche E-Mail und ungültige Tokens werden abgewiesen.
-- **AK-C3-04** Erneut senden macht das alte Token ungültig; widerrufene und abgelaufene Tokens funktionieren nicht.
+- **AK-C3-04** Erneut senden macht das alte Token ungültig; widerrufene und abgelaufene Tokens funktionieren nicht. Die Mailbegrenzung aus F3 greift beim Einladen und erneut Senden.
 - **AK-C3-05** Rechte pro Block lassen sich setzen, Schnellauswahl funktioniert, Änderungen bleiben nach Neuladen.
 - **AK-C3-06** Entfernen beendet die Rolle (historisiert, nicht gelöscht) und entfernt die Rechte.
 - **AK-C3-07** `requireTrusteeAccess` gewährt nur bei angenommener Rolle, aktivem Ernstfall und ausreichender Stufe Zugriff (Unit-Tests für jede Bedingung einzeln).

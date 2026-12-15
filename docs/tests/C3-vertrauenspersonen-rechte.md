@@ -29,6 +29,8 @@ Grundlage: `docs/specs/C3-vertrauenspersonen-rechte.md` · Pflichtprüfungen: al
 | T-C3-21 | 10 | Als Carla Annas Vertrauenspersonen-Seiten und Rechte-API (lesen, schreiben). | 404, nichts geändert. |
 | T-C3-22 | 10 | Als Ben die Rechte-API für seine eigene Zeile in Annas Akte aufrufen. | 404, nichts geändert. |
 | T-C3-23 | – | Rechte-Matrix bei 360 px und per Tastatur. | Bedienbar. |
+| T-C3-24 | 04 | Eigenes Konto per `factories`; eine Vertrauensperson einladen und 3-mal „erneut senden“ innerhalb einer Stunde. | Die 3. Wiederholung (4. Mail an dieselbe Adresse) liefert `429` mit „Du hast heute schon viele Einladungen verschickt. Versuche es morgen erneut.“; das zuletzt verschickte Token bleibt gültig. |
+| T-C3-25 | 04 | Eigenes Konto; per `e2e/helpers/db` 20 Zeilen `mail_throttle` (Art `invitation`, Absender = Konto) der letzten Stunde anlegen; neue Vertrauensperson hinzufügen. | `429`; keine Mail in Mailpit; keine neue Vertrauensperson angelegt. |
 
 **Nutzertest-Fragen (manuell):** Verstehst du den Unterschied zwischen „vorbereiten“, „bestätigen“ und „entscheiden“? Wie lange brauchst du, um für eine Person die Rechte festzulegen? Gibt es jemanden, der für dich handeln soll, aber nicht alles in diesem Bereich sehen darf? (Häufige Ja-Antworten sprechen im MVP für getrennte Achsen Einsicht und Auftrag, siehe Entscheidung B-02.)
 
