@@ -4,7 +4,7 @@ Welle 1 · Braucht: F1 · Parallel: nein · Grundlage: `00-gemeinsam.md`
 
 ## Ziel
 
-Das vollständige Datenbankschema der Testversion, inklusive der Tabellen und Spalten, die erst im echten MVP genutzt werden. Nach F2 sollen die Cluster der Wellen 2 und 3 ohne Schemaänderung auskommen.
+Das vollständige Datenbankschema der Testversion. Für das MVP sind nur die Spalten vorbereitet, deren Konzept schon feststeht (`document.encryption_scheme`, Tabelle `wrapped_key`); Schlüssel je Person (öffentlicher Schlüssel, verpackter persönlicher Schlüssel) kommen mit dem Entwurf der Verschlüsselung vor Phase 1 als eigene Migration hinzu (Hinweis N-03). Nach F2 sollen die Cluster der Wellen 2 und 3 ohne Schemaänderung auskommen.
 
 ## Umfang
 

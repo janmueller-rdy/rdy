@@ -17,6 +17,7 @@ Grundlage: `docs/specs/C2-dokumente.md` · Pflichtprüfungen: alle; P-02, P-10, 
 | T-C2-09 | 04 | `getarnt.pdf` hochladen. | Nach Upload Fehlermeldung; nicht in der Liste; Objekt nicht im Bucket; keine Zeile in `document`. |
 | T-C2-10 | 04 | Upload-Adresse anfordern, aber nicht hochladen; Zeitstempel der Zeile auf > 1 Stunde zurücksetzen; Liste aufrufen. | Ausstehende Zeile bereinigt. |
 | T-C2-11 | 05 | `muster-verfuegung.pdf` herunterladen, Prüfsumme (SHA-256) vergleichen. | Identisch; Dateiname = Anzeigename; Browser lädt herunter statt anzuzeigen. |
+| T-C2-11a | 05 | Dokument in „Patientenverfügung – Müller „Entwurf““ umbenennen und herunterladen; Header `Content-Disposition` der signierten Adresse prüfen. | Gespeicherter Dateiname `Patientenverfügung – Müller „Entwurf“.pdf` mit Umlauten; Header enthält `filename*=UTF-8''…` und einen ASCII-Ersatz in `filename`. |
 | T-C2-12 | 06 | Download-Adresse abgreifen, 90 Sekunden warten, aufrufen. | Abgelaufen. |
 | T-C2-13 | 07 | Dokument umbenennen in „Patientenverfügung (Muster)“, Block auf F ändern, neu laden. | Beides gespeichert; Filter „F“ zeigt es. |
 | T-C2-14 | 07 | Umbenennen auf leeren Namen bzw. 121 Zeichen. | Abgelehnt. |

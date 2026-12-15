@@ -29,6 +29,8 @@ Stand: 14.12.2026 · Phase 0 (MVP light) · Grundlage: Technischer Fahrplan zum 
 4. **Entwicklungsagent behebt** die Befunde; zurück zu Schritt 3, bis alles grün ist.
 5. **Mensch gibt frei** und merged.
 
+**Zweite Durchsicht für C3 und C6 (Hinweis N-08):** Spezifikationen und Testprotokolle sind gemeinsam entstanden; die Unabhängigkeit des Testagenten gilt nur gegenüber dem Code. Bevor der Testagent für C3 (Rechte) und C6 (Ernstfall) startet, liest deshalb ein Mensch, der an den Dokumenten nicht mitgeschrieben hat, Spezifikation und Testprotokoll gegeneinander und prüft besonders: Wer sieht wann was, und gibt es einen Weg an der Zugriffsprüfung vorbei? Ergebnis als Kommentar im Pull Request des Testagenten.
+
 Die Testprotokolle sind die Referenz. Weicht der Code davon ab, ist der Code falsch – es sei denn, ein Mensch entscheidet, dass Spezifikation und Protokoll angepasst werden. Dann ändert ein Mensch (oder auf ausdrückliche Anweisung ein Agent) beide Dokumente in einem eigenen Pull Request.
 
 ## Vorlage: Auftrag an den Entwicklungsagenten

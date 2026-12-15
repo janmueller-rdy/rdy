@@ -25,7 +25,7 @@ Die Urheberin lädt Dokumente per Drag & Drop hoch, ordnet sie einem Themenblock
 
 7. Liste aller `bereit`-Dokumente ohne Nachweise (kein Eintrag in `evidence`): Anzeigename, Block, Typ, Größe (lesbar, z. B. „1,2 MB“), Datum. Filter nach Block, Sortierung nach Datum oder Name.
 8. Aktionen je Dokument: Herunterladen, Umbenennen (Anzeigename 1–120 Zeichen), Block ändern, Entfernen (mit Nachfrage).
-9. **Herunterladen:** Server prüft Zugriff, erzeugt signierte GET-Adresse mit 60 Sekunden Gültigkeit und `Content-Disposition: attachment; filename="<Anzeigename>"`. Keine Vorschau im Browser.
+9. **Herunterladen:** Server prüft Zugriff, erzeugt signierte GET-Adresse mit 60 Sekunden Gültigkeit und `Content-Disposition: attachment; filename="<ASCII-Ersatz>"; filename*=UTF-8''<Anzeigename, prozentkodiert>` (RFC 6266/5987, damit Umlaute wie in „Patientenverfügung“ erhalten bleiben; der ASCII-Ersatz ersetzt ä/ö/ü/ß durch ae/oe/ue/ss und entfernt Anführungszeichen). Die Dateiendung passend zum Typ wird angehängt, falls der Anzeigename keine hat. Keine Vorschau im Browser.
 10. **Entfernen:** Objekt im Bucket sofort löschen, Zeile mit `deleted_at` markieren.
 11. Leerer Zustand: kurze Erklärung, welche Dokumente sinnvoll sind (z. B. Patientenverfügung, Vollmachten, Versicherungen), mit dem Hinweis „nur erfundene Beispiele“.
 12. Belegung: „12 von 50 Dokumenten · 34 von 200 MB“.
