@@ -12,7 +12,7 @@ Testnutzer wissen, was mit ihren Daten geschieht, können alles exportieren und 
 
 1. Seiten `/datenschutz` und `/testbedingungen` mit **Entwurfstexten**, oben deutlich markiert: „Entwurf – juristische Prüfung ausstehend“. Inhalte mindestens:
    - Datenschutz: Verantwortlicher (Platzhalter), welche Daten (Konto, Willensdaten, Dokumente, Feedback, anonyme Nutzungsstatistik), Zweck (Test des Produkts), Speicherort (EU, Anbieter als Platzhalter), Dauer (bis Ende der Testphase, dann vollständige Löschung), Rechte (Auskunft, Export, Löschung, Widerruf), Kontakt.
-   - Testbedingungen: nur erfundene Dokumente und Angaben, keine Verfügbarkeitszusage, keine Rechtsberatung, Ende der Testphase mit Löschung, Feedback darf ausgewertet werden.
+   - Testbedingungen: Testnutzer spielen eine vorgegebene Persona; nur erfundene Dokumente und Angaben, ausdrücklich keine eigenen Gesundheitsdaten (H-01); keine Verfügbarkeitszusage, keine Rechtsberatung, Ende der Testphase mit Löschung, Feedback darf ausgewertet werden.
 2. Versionsnummern in `src/modules/privacy/versions.ts` (aus F3). Ändert sich eine Version, muss jeder Nutzer beim nächsten Aufruf von `/app` auf einer Zwischenseite erneut zustimmen; erst dann geht es weiter.
 3. Links zu beiden Seiten im Fußbereich jeder Seite.
 
@@ -21,19 +21,19 @@ Testnutzer wissen, was mit ihren Daten geschieht, können alles exportieren und 
 4. Bereich „Profil“: Anzeigename ändern (1–80 Zeichen); E-Mail-Adresse nur anzeigen.
 5. Bereich „Passwort ändern“ (aktuelles + neues Passwort, Regeln aus F3).
 6. Bereich „Meine Daten exportieren“:
-   - Knopf erzeugt eine ZIP-Datei mit: `willensakte.json` (Einträge und Blockzustände), `versionen.json`, `vertrauenspersonen.json` (Namen, E-Mails, Rechte), `fuer-andere.json` (Akten, für die ich Vertrauensperson bin – nur Name und Rechte), `protokoll.json`, `einwilligungen.json`, `feedback.json` (eigene Rückmeldungen), Ordner `dokumente/` mit allen eigenen Dokumenten unter Anzeigenamen (Namenskollisionen mit Zähler auflösen), `LIESMICH.txt` mit Erklärung der Dateien.
+   - Knopf erzeugt eine ZIP-Datei mit: `willensakte.json` (Einträge und Blockzustände), `versionen.json`, `vertrauenspersonen.json` (Namen, E-Mails, Rechte), `fuer-andere.json` (Akten, für die ich Vertrauensperson bin – nur Name und Rechte), `protokoll.json`, `einwilligungen.json`, `feedback.json` (eigene Rückmeldungen), Ordner `dokumente/` mit allen eigenen Dokumenten unter Anzeigenamen (über `vault.listDocuments`, also ohne Nachweise aus dem Ernstfall, Entscheidung H-10) (Namenskollisionen mit Zähler auflösen), `LIESMICH.txt` mit Erklärung der Dateien.
    - Erzeugung synchron (Testmengen), Ablage im Bucket `exports`, Download über signierte Adresse (10 Minuten).
    - Exportdateien älter als 24 Stunden werden beim nächsten Export oder durch das Bereinigungsskript (D1) gelöscht.
 7. Bereich „Konto löschen“:
    - Erklärung, was gelöscht wird und dass das nicht rückgängig zu machen ist.
    - Bestätigung durch Eingabe von „LÖSCHEN“ und des Passworts.
    - Ablauf in dieser Reihenfolge (Datenbankschritte in einer Transaktion; Bucket-Objekte zuerst, damit keine verwaisten Dateien bleiben):
-     1. Alle Dokumente im Bucket löschen (`vault.deleteAllForWillFile`), eigene Exporte im Bucket `exports` löschen.
+     1. Alle Dokumente der eigenen Akte im Bucket löschen, einschließlich Nachweisen, die Vertrauenspersonen dort abgelegt haben (`vault.deleteAllForWillFile`), eigene Exporte im Bucket `exports` löschen.
      2. Alle Rollen mit `subject_party_id` = eigene Party beenden (`valid_to = now()`): die eigene Urheber-Rolle und die Rollen aller Vertrauenspersonen dieser Akte. Diese sehen die Akte danach nicht mehr unter „Für andere“.
      3. Eigene Akte mit allem Abhängigen löschen (`will_file`, Kaskade laut F2). Protokolleinträge (`audit_event`) bleiben unverändert stehen; sie tragen nach Schritt 7 keinen Personenbezug zur Urheberin mehr.
      4. Eigene Rollen als Vertrauensperson in fremden Akten beenden (`valid_to = now()`), zugehörige `permission`-Zeilen löschen, `invitation`-Zeilen an die eigene Party löschen (sie enthalten die E-Mail-Adresse), `wrapped_key`-Zeilen der eigenen Party löschen.
      5. Feedback vom Personenbezug lösen (`party_id = NULL`).
-     6. Einwilligungen, Sitzungen, Konten und Benutzer (Better Auth) löschen.
+     6. Einwilligungen, Sitzungen, Konten und Benutzer (Better Auth) löschen, ebenso die Zeile in `login_throttle` zur eigenen E-Mail-Adresse.
      7. Eigene Party **anonymisieren** laut F2 Nr. 5 (nicht löschen). Verweise in fremden Akten (Protokoll, Nachweise, Übergänge im Ernstfall, Rollen) bleiben gültig und zeigen „Gelöschte Person“.
      8. Protokolleintrag `privacy.account.delete` (Akteur: die anonymisierte Party, kein Personenbezug in `meta`).
    - Andere Urheber, bei denen die Person Vertrauensperson war, sehen sie als „Gelöschte Person · entfernt“ (Rolle beendet). Ihre früheren Aktionen bleiben im Protokoll dieser Urheber als „Gelöschte Person hat …“ sichtbar.

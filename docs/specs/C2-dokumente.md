@@ -12,7 +12,7 @@ Die Urheberin lädt Dokumente per Drag & Drop hoch, ordnet sie einem Themenblock
 
 1. Seite `/app/dokumente` mit Ablagefläche („Dateien hierher ziehen oder auswählen“) und Knopf „Dateien auswählen“. Mehrere Dateien gleichzeitig möglich.
 2. **Erster Upload:** Vor dem ersten Hochladen pro Konto ein Dialog: „Dies ist eine Testumgebung. Bitte lade nur erfundene Dokumente hoch.“ mit Checkbox „Verstanden“. Die Bestätigung wird in `party.upload_notice_ack_at` gespeichert.
-3. **Erlaubt:** PDF, JPG, PNG. Bis 10 MB je Datei. Höchstens 50 Dokumente und 200 MB je Akte. Verstöße werden vor dem Upload im Browser und erneut auf dem Server geprüft.
+3. **Erlaubt:** PDF, JPG, PNG. Bis 10 MB je Datei. Höchstens 50 Dokumente und 200 MB je Akte; Nachweise aus dem Ernstfall (Dokumente mit Zeile in `evidence`, C6b) zählen nicht mit. Verstöße werden vor dem Upload im Browser und erneut auf dem Server geprüft.
 4. **Ablauf:**
    1. Browser fragt beim Server eine Upload-Adresse an (Dateiname, Typ, Größe, Block).
    2. Server prüft Zugriff und Grenzen, legt `document` mit `status = ausstehend` und zufälligem `storage_key` (UUID, ohne Dateiname) an, liefert eine signierte PUT-Adresse (gültig 5 Minuten).
@@ -23,7 +23,7 @@ Die Urheberin lädt Dokumente per Drag & Drop hoch, ordnet sie einem Themenblock
 
 ### Liste und Verwaltung
 
-7. Liste aller `bereit`-Dokumente: Anzeigename, Block, Typ, Größe (lesbar, z. B. „1,2 MB“), Datum. Filter nach Block, Sortierung nach Datum oder Name.
+7. Liste aller `bereit`-Dokumente ohne Nachweise (kein Eintrag in `evidence`): Anzeigename, Block, Typ, Größe (lesbar, z. B. „1,2 MB“), Datum. Filter nach Block, Sortierung nach Datum oder Name.
 8. Aktionen je Dokument: Herunterladen, Umbenennen (Anzeigename 1–120 Zeichen), Block ändern, Entfernen (mit Nachfrage).
 9. **Herunterladen:** Server prüft Zugriff, erzeugt signierte GET-Adresse mit 60 Sekunden Gültigkeit und `Content-Disposition: attachment; filename="<Anzeigename>"`. Keine Vorschau im Browser.
 10. **Entfernen:** Objekt im Bucket sofort löschen, Zeile mit `deleted_at` markieren.
@@ -32,10 +32,10 @@ Die Urheberin lädt Dokumente per Drag & Drop hoch, ordnet sie einem Themenblock
 
 ### Schnittstellen für andere Cluster
 
-13. `vault.getSummary(willFileId)` → `{ count, bytes }`.
-14. `vault.listDocuments(willFileId, { blocks })` → bereite Dokumente der Blöcke (Zugriffsprüfung macht der Aufrufer).
+13. `vault.getSummary(willFileId)` → `{ count, bytes }` ohne Nachweise.
+14. `vault.listDocuments(willFileId, { blocks })` → bereite Dokumente der Blöcke ohne Nachweise (Zugriffsprüfung macht der Aufrufer). Damit sehen auch Vertrauenspersonen (C7) und der Export (C5) keine Nachweise.
 15. `vault.createDownloadUrl(documentId, actorPartyId)` → Adresse; schreibt das Protokoll. Wird von C7 für Vertrauenspersonen genutzt.
-16. `vault.deleteAllForWillFile(willFileId)` → für die Kontolöschung (C5).
+16. `vault.deleteAllForWillFile(willFileId)` → für die Kontolöschung (C5); löscht alle Objekte der Akte einschließlich Nachweisen.
 17. Protokoll: `vault.document.upload`, `vault.document.download`, `vault.document.rename`, `vault.document.move`, `vault.document.delete`.
 
 ### Schnittstellen (HTTP)
@@ -54,7 +54,7 @@ Konventionen laut `00-gemeinsam.md`, Regel 6.9. Uploads gehen immer in die eigen
 
 ## Nicht im Umfang
 
-Verschlüsselung im Browser, Vorschau, Texterkennung, Ordner, Versionen von Dokumenten, Nachweise im Ernstfall (C6).
+Verschlüsselung im Browser, Vorschau, Texterkennung, Ordner, Versionen von Dokumenten, Hochladen und Prüfen von Nachweisen im Ernstfall (C6b, optional; C2 schließt Nachweise nur aus Liste, Grenzen und Summen aus, Entscheidung H-10).
 
 ## Akzeptanzkriterien
 
@@ -68,3 +68,4 @@ Verschlüsselung im Browser, Vorschau, Texterkennung, Ordner, Versionen von Doku
 - **AK-C2-08** Der `storage_key` enthält keinen Dateinamen.
 - **AK-C2-09** Alle Aktionen erscheinen im Protokoll.
 - **AK-C2-10** Datentrennung: Carla und Ben (ohne aktiven Ernstfall) erhalten für Annas Dokumente 404, auch beim Anfordern von Download- oder Upload-Adressen.
+- **AK-C2-11** Dokumente mit Zeile in `evidence` erscheinen nicht in Liste, Belegung und `vault.listDocuments` und zählen nicht zu den Grenzen.

@@ -29,5 +29,6 @@ Grundlage: `docs/specs/C2-dokumente.md` · Pflichtprüfungen: alle; P-02, P-10, 
 | T-C2-21 | – | Belegungsanzeige nach Uploads und Entfernen. | Zahlen stimmen mit der DB überein. |
 | T-C2-22 | – | Seite bei 360 px und nur per Tastatur (Auswahl-Knopf statt Drag & Drop). | Hochladen und alle Aktionen möglich. |
 | T-C2-23 | – | Bucket-Inhalt ohne Zugangsschlüssel abrufen. | Verweigert. |
+| T-C2-24 | 11 | Per Testhilfe (`e2e/helpers/db`) für Annas Akte einen Fall und ein `bereit`-Dokument mit Zeile in `evidence` anlegen (Block G, 1 MB). Danach `/app/dokumente` und `GET /api/app/vault/documents?block=G`; zusätzlich Unit-Test für `vault.listDocuments` und die Grenzprüfung mit 49 eigenen Dokumenten plus einem Nachweis. | Nachweis nicht in Liste und `items`; `usage` ohne den Nachweis; das 50. eigene Dokument ist erlaubt, das 51. abgelehnt. |
 
 **Abnahme:** alle Testfälle bestanden.

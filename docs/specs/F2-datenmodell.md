@@ -14,7 +14,8 @@ Das vollständige Datenbankschema der Testversion, inklusive der Tabellen und Sp
 
 | Tabelle | Spalten (Auswahl, Pflicht fett) | Hinweise |
 | --- | --- | --- |
-| `user`, `session`, `account`, `verification` | wie von Better Auth benötigt | Schema mit dem CLI von Better Auth erzeugen und hier einchecken |
+| `user`, `session`, `account`, `verification`, `rateLimit` | wie von Better Auth benötigt (`rateLimit` für die Begrenzung je IP mit `storage: "database"`, F3) | Schema mit dem CLI von Better Auth erzeugen und hier einchecken |
+| `login_throttle` | **email_key** (Primärschlüssel, `lower(trim(email))`), **failed_count**, **window_started_at**, locked_until (nullable), updated_at | Kontosperre nach Fehlversuchen (F3, Entscheidung H-04). Kein Fremdschlüssel, weil auch unbekannte Adressen gezählt werden. Enthält E-Mail-Adressen: wird bei Kontolöschung (C5) und vom Bereinigungsskript (D1) geleert; Zeilen ohne aktive Sperre, deren Zeitfenster älter als 24 Stunden ist, löscht F3 bei jeder Anmeldung mit |
 | `party` | **display_name**, email (nullable, siehe Hinweis), user_id (fk `user`, nullable, unique, `on delete set null`), upload_notice_ack_at (nullable), created_at, deleted_at (nullable) | Eine Person; Vertrauenspersonen existieren vor ihrer Registrierung ohne `user_id`. **Wird nie gelöscht, sondern bei Kontolöschung anonymisiert** (siehe Nr. 5). Check: `email IS NOT NULL OR deleted_at IS NOT NULL`. Unique-Index auf `lower(email)` (nur wo `email IS NOT NULL`) |
 | `role_assignment` | **subject_party_id**, **party_id**, **role**, **valid_from**, valid_to, created_by_party_id | Rolle von `party` gegenüber dem Urheber `subject_party_id`; historisiert, nie überschreiben |
 | `will_file` | **owner_party_id** (unique), title, created_at | Eine Willensakte je Urheber |

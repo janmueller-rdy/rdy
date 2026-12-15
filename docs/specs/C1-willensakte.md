@@ -29,6 +29,7 @@ Die Urheberin erfasst ihren Willen geführt entlang der acht Themenblöcke, ordn
 | G Dokumente | Welche wichtigen Dokumente gibt es, und wo liegen sie? |
 | H Was ausdrücklich nicht passieren soll | Was soll auf keinen Fall geschehen? |
 
+4a. In den Blöcken A, D und E (Gesundheit, letzte Lebensphase, Körper) zusätzlich ein ruhiger Hinweis über den Leitfragen: „Bitte trage hier die Wünsche deiner Testperson ein, nicht deine eigenen.“ Auf der Übersicht einmal oberhalb der Karten: „Du spielst in diesem Test eine erfundene Person. Alles, was du einträgst, gehört zu ihr.“ (Entscheidung H-01, `00-gemeinsam.md` Abschnitt 1.)
 5. In den Blöcken A, B und G ein Hinweis: „Einträge hier ersetzen keine Patientenverfügung, Vorsorgevollmacht oder kein Testament. Rechtlich wirksam sind nur formgültige Dokumente.“
 6. Liste der Einträge, sortiert nach `sort_index`, mit Titel, gekürztem Text, Badges für Priorität, Verbindlichkeit und Status. Reihenfolge per Hoch/Runter-Knöpfen änderbar (kein Drag & Drop nötig).
 7. Knopf „Eintrag hinzufügen“ und Schalter „Diesen Bereich als abgeschlossen markieren“.
@@ -91,3 +92,4 @@ Dokumente in Blöcken anzeigen (C2/C7), KI-Vorschläge, Konsistenzprüfung, Verg
 - **AK-C1-09** Alle Aktionen erscheinen im Protokoll.
 - **AK-C1-10** Datentrennung: Carla kann Annas Einträge und Versionen weder sehen noch ändern (404).
 - **AK-C1-11** Die Oberfläche enthält keine verbotenen Begriffe und keine Ausrufezeichen.
+- **AK-C1-12** Der Persona-Hinweis steht auf der Übersicht und in den Blöcken A, D und E, in keinem anderen Block.

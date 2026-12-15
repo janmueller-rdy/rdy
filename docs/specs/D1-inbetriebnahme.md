@@ -11,14 +11,15 @@ Die Testversion läuft öffentlich erreichbar, per HTTPS, auf einem Server in De
 - IONOS-Konto mit AVV; ein Cloud Server (Ubuntu LTS, mind. 2 vCPU, 4 GB RAM), S3-Buckets `vault` und `exports` (privat), Zugangsschlüssel
 - Domain und DNS-Zugang (z. B. `test.<domain>` und `statistik.test.<domain>`)
 - SMTP-Zugang eines EU-Anbieters mit AVV; DNS-Einträge SPF, DKIM, DMARC gesetzt
-- Datenschutzhinweis und Testbedingungen juristisch geprüft (Versionen auf `1.0`)
+- Datenschutzhinweis und Testbedingungen juristisch geprüft (Versionen auf `1.0`), einschließlich der Frage, ob die Persona-Regel (H-01) genügt
+- Persona-Steckbriefe in `docs/testphase/personas.md` (je Persona: Name, Alter, Lebenslage, zwei bis drei Wünsche je Block A–H, Vertrauenspersonen), Versand mit der Einladung an die Testnutzer
 - Zugangsdaten liegen im Passwortmanager und werden **vom Gründer** als Secrets hinterlegt, nie im Chat oder Repo
 
 ## Umfang
 
 1. **Produktions-Compose** `deploy/docker-compose.prod.yml`: Anwendung, PostgreSQL 18 (Container mit Volume; IONOS DBaaS erst im MVP), Umami, Caddy als Reverse Proxy mit automatischem TLS. Garage und Mailpit entfallen; S3 und SMTP über IONOS bzw. den Mail-Anbieter.
 2. **Container-Image** der Anwendung: mehrstufiger Build, läuft als Nicht-Root-Benutzer, nur benötigte Dateien.
-3. **Konfiguration** über `.env` auf dem Server (Rechte `600`), Vorlage `deploy/.env.prod.example`. `NODE_ENV=production`, `ANALYTICS_ENABLED=true`, `ADMIN_EMAILS` mit mindestens zwei Adressen.
+3. **Konfiguration** über `.env` auf dem Server (Rechte `600`), Vorlage `deploy/.env.prod.example`. `NODE_ENV=production`, `ANALYTICS_ENABLED=true`, `ADMIN_EMAILS` mit mindestens einer Adresse; mit mindestens zwei, wenn C6b gebaut wurde.
 4. **Server-Härtung** (Skript `deploy/setup-server.sh`, idempotent): automatische Sicherheitsupdates, Firewall nur 22, 80, 443; SSH nur mit Schlüssel, kein Root-Login, Passwort-Login aus; fail2ban.
 5. **Sicherheits-Header** über Caddy bzw. Next.js: HSTS, Content-Security-Policy (nur eigene Domain plus S3-Endpoint für Uploads/Downloads), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 6. **S3-CORS** für den Bucket `vault`: nur `PUT` und `GET` von der App-Domain.
