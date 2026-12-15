@@ -31,8 +31,8 @@ Nutzer können sich registrieren, anmelden und abmelden. Jede Person sieht aussc
    - Existiert bereits eine `party` mit dieser E-Mail ohne `user_id` (eingeladene Vertrauensperson), wird sie verknüpft statt neu angelegt.
 4. **Seiten:** `/anmelden`, `/registrieren`, `/passwort-vergessen`, `/passwort-neu`, `/email-bestaetigen`. Schlicht, Texte nach Abschnitt 5 von `00-gemeinsam.md`. Gestaltung wird in F4 vereinheitlicht.
 5a. **Sicherheitsrichtlinie:** `src/proxy.ts` setzt zusätzlich die CSP mit Nonce laut D1 Nr. 5 (Entscheidung M-05); `connect-src` mit dem S3-Endpoint aus der Umgebung.
-5. **Schutz der Routen:** `src/proxy.ts` (Next.js 16, früher „Middleware“) leitet nicht angemeldete Aufrufe von `/app/**` und `/admin/**` auf `/anmelden?weiter=…` um. API-Routen unter `/api/app/**` liefern 401.
-6. **Admin-Erkennung:** `isAdmin(user)` prüft die E-Mail gegen `ADMIN_EMAILS` (kommagetrennt). Nicht-Admins erhalten unter `/admin/**` eine 404.
+5. **Schutz der Routen:** `src/proxy.ts` (Next.js 16, früher „Middleware“) leitet nicht angemeldete Aufrufe von `/app/**` auf `/anmelden?weiter=…` um. API-Routen unter `/api/app/**` liefern 401. Unter `/admin/**` und `/api/admin/**` erhalten **alle Nicht-Admins, auch nicht angemeldete, `404`** – der Admin-Bereich verrät seine Existenz nicht (Entscheidung M-08). Admins melden sich über `/anmelden` an und rufen `/admin` danach direkt auf. Öffentlich ohne Anmeldung bleiben `/api/auth/**` (Better Auth) und `/api/health`.
+6. **Admin-Erkennung:** `isAdmin(user)` prüft die E-Mail gegen `ADMIN_EMAILS` (kommagetrennt). Nicht-Admins erhalten unter `/admin/**` eine 404. F3 legt `/admin` als Platzhalterseite an: Überschrift „Interner Bereich“ und eine Liste der Admin-Seiten, die spätere Cluster ergänzen (C4 `/admin/feedback`, F4 `/admin/komponenten`, C6b `/admin/faelle`).
 7. **Sitzung und Zugriffsfunktionen** (Regel „Module ohne Framework“, `00-gemeinsam.md` Abschnitt 3):
    - `src/lib/auth/session.ts`: `getCurrentParty()` → eigene `party` oder Weiterleitung (Seiten) bzw. 401 (API)
    - `src/modules/identity/access.ts`, jeweils mit der Party als erstem Parameter:
@@ -54,7 +54,7 @@ Passkeys, zweiter Faktor, Login per Link, Social Login (alle erst im MVP). Recht
 - **AK-F3-03** Passwort unter 12 Zeichen und fehlende Checkboxen werden mit verständlicher Meldung abgelehnt.
 - **AK-F3-04** Anmelden, Abmelden und Passwort zurücksetzen funktionieren; der Link läuft nach 60 Minuten ab und ist nur einmal nutzbar.
 - **AK-F3-05** Nach 5 falschen Passwörtern innerhalb von 15 Minuten ist das Konto 15 Minuten gesperrt: auch das richtige Passwort wird abgelehnt, von jeder IP. Nach Ablauf oder nach Zurücksetzen des Passworts ist die Anmeldung wieder möglich. Für unbekannte Adressen verhält sich das System gleich.
-- **AK-F3-06** Nicht angemeldet: `/app/**` leitet um, `/api/app/**` liefert 401.
+- **AK-F3-06** Nicht angemeldet: `/app/**` leitet um, `/api/app/**` liefert 401, `/admin/**` und `/api/admin/**` liefern 404.
 - **AK-F3-07** `requireOwned` liefert für Datensätze fremder Akten 404 (Unit-Test mit Annas und Carlas Daten).
 - **AK-F3-08** Registriert sich eine zuvor eingeladene E-Mail-Adresse, wird die vorhandene Party verknüpft; es entsteht keine zweite.
 - **AK-F3-09** Anmeldung, Abmeldung und Passwortänderung erscheinen in `audit_event`.

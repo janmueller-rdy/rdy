@@ -147,7 +147,7 @@ Die Stufen sind **kumulativ**: Je Person und Block gibt es genau eine Stufe, und
    - Erfolg: `200` (mit JSON), `201` (angelegt, mit `{ "id": … }`), `204` (gelöscht)
    - `400` Validierung: `{ "error": { "code": "validation", "field": "<feld>", "message": "<deutscher Text>" } }`
    - `401` nicht angemeldet · `404` nicht vorhanden **oder** keine Berechtigung (Regel 2) · `405` Methode für diese Ressource nicht erlaubt (z. B. Ändern einer Version) · `409` Konflikt (z. B. offener Ernstfall vorhanden) · `429` Begrenzung erreicht
-   - Unter `/api/admin/**` erhalten angemeldete Nicht-Admins `404`, nicht angemeldete `401`.
+   - Unter `/admin/**` und `/api/admin/**` erhalten alle Nicht-Admins `404`, auch nicht angemeldete (Entscheidung M-08). Ohne Anmeldung öffentlich sind nur `/api/auth/**` und `/api/health`.
 10. **Selektoren für Tests:** Tests finden Elemente über ihre Rolle und die in der Spezifikation genannte deutsche Beschriftung (`getByRole('button', { name: 'Stand festhalten' })`). Wo es keine eindeutige Beschriftung gibt (Listenzeilen, Karten, Badges), setzt die Entwicklung `data-testid="<cluster>-<element>[-<id>]"`, z. B. `data-testid="c1-entry-<id>"`, `data-testid="c1-block-card-A"`. Beschriftungen aus der Spezifikation zu ändern, ist eine Änderung der Spezifikation.
 
 ## 7. Testkonten (Seed, nur lokal und Staging)
