@@ -21,6 +21,8 @@ Stand: 14.12.2026 · Phase 0 (MVP light) · Grundlage: Technischer Fahrplan zum 
 | optional | C6b Ernstfall-Meldung und Prüfung (nicht Teil der Schätzung, Entscheidung H-02) | [specs/C6b-ernstfall-meldung-pruefung.md](specs/C6b-ernstfall-meldung-pruefung.md) | [tests/C6b-ernstfall-meldung-pruefung.md](tests/C6b-ernstfall-meldung-pruefung.md) | C6 |
 | 4 | D1 Inbetriebnahme | [specs/D1-inbetriebnahme.md](specs/D1-inbetriebnahme.md) | [tests/D1-inbetriebnahme.md](tests/D1-inbetriebnahme.md) | alle + Orga |
 
+Für die Testphase: [testphase/personas.md](testphase/personas.md) – Persona-Steckbriefe für Testnutzer (Entwurf, Entscheidung H-01). QS-Bericht: [qs/QS-Pruefbericht-2026-12-14.md](qs/QS-Pruefbericht-2026-12-14.md).
+
 ## Ablauf je Cluster
 
 1. **Testagent zuerst:** setzt das Testprotokoll als automatisierte Tests um (ab F4 in `e2e/<cluster>/`). Die Tests sind anfangs rot.
