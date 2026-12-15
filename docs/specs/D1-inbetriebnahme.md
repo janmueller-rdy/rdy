@@ -14,7 +14,7 @@ Die Testversion läuft öffentlich erreichbar, per HTTPS, auf einem Server in De
 - Ein GitHub-Token nur mit Leserecht auf Pakete (`read:packages`) für den Server, als Datei auf dem Server hinterlegt, nicht in GitHub
 - SMTP-Zugang eines EU-Anbieters mit AVV; DNS-Einträge SPF, DKIM, DMARC gesetzt
 - Datenschutzhinweis und Testbedingungen juristisch geprüft (Versionen auf `1.0`), einschließlich der Frage, ob die Persona-Regel (H-01) genügt
-- Persona-Steckbriefe in `docs/testphase/personas.md` (je Persona: Name, Alter, Lebenslage, zwei bis drei Wünsche je Block A–H, Vertrauenspersonen), Versand mit der Einladung an die Testnutzer
+- Persona-Steckbriefe in `docs/testphase/personas.md` juristisch und inhaltlich geprüft, Musterdokumente je Persona erstellt (Entwurf liegt vor; je Persona: Name, Alter, Lebenslage, zwei bis drei Wünsche je Block A–H, Vertrauenspersonen), Versand mit der Einladung an die Testnutzer
 - Zugangsdaten liegen im Passwortmanager und werden **vom Gründer** als Secrets hinterlegt, nie im Chat oder Repo
 
 ## Umfang
